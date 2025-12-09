@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="vuetestapp.client/vuetestapp.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="VueTestApp.Server/VueTestApp.Server.csproj" />
+</Solution>

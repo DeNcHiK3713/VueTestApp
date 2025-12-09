@@ -1,0 +1,6 @@
+@VueTestApp.Server_HostAddress = http://localhost:5001
+
+GET {{VueTestApp.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
