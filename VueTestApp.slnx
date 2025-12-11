@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
   <Project Path="vuetestapp.client/vuetestapp.client.esproj">
     <Build />
     <Deploy />

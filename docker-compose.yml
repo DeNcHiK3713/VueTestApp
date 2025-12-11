@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: postgres
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: F09DC6B3-7124-425E-942E-58861B81099D
+      POSTGRES_DB: testdb
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - "5432"
+    restart: unless-stopped
+  backend:
+    image: ${DOCKER_REGISTRY-}vuetestappserver
+    build:
+      context: .
+      dockerfile: VueTestApp.Server/Dockerfile
+    depends_on:
+      - postgres
+    environment:
+      CUSTOMCONNSTR_PgDb: "Host=postgres;Port=5432;Database=testdb;Username=pguser;Password=F09DC6B3-7124-425E-942E-58861B81099D"
+
+volumes:
+  postgres_data:
