@@ -1,4 +1,14 @@
+using Microsoft.EntityFrameworkCore;
+using VueTestApp.Server;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration.AddEnvironmentVariables();
+
+builder.Services.AddDbContext<PgDbContext>(options =>
+{
+    options.UseNpgsql(builder.Configuration.GetConnectionString("PgDb"));
+});
 
 // Add services to the container.
 
