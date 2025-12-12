@@ -1,6 +1,17 @@
 @VueTestApp.Server_HostAddress = http://localhost:5001
 
-GET {{VueTestApp.Server_HostAddress}}/weatherforecast/
+GET {{VueTestApp.Server_HostAddress}}/api/loans/
 Accept: application/json
+
+###
+
+POST {{VueTestApp.Server_HostAddress}}/api/loans/
+Content-Type: application/json
+
+{
+  "amount": "123",
+  "termValue": "10",
+  "interestValue": "10"
+}
 
 ###
