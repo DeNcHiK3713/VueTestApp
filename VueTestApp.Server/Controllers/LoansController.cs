@@ -39,11 +39,7 @@ namespace VueTestApp.Server.Controllers
         {
             var result = _db.Loans.Add(new Loan
             {
-#if NET90_OR_GREATER
-                Number = Guid.CreateVersion7().ToString(),
-#else
-                Number = Guid.NewGuid().ToString(),
-#endif
+                Number = loanRequest.Number,
                 Status = LoanStatus.Published,
                 Amount = loanRequest.Amount,
                 TermValue = loanRequest.TermValue,

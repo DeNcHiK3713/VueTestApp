@@ -6,6 +6,10 @@ namespace VueTestApp.Server.Models
     public class CreateLoanRequest
     {
         [Required]
+        [MinLength(1)]
+        public string Number { get; set; }
+
+        [Required]
         [Range(0d, double.PositiveInfinity, MinimumIsExclusive = true)]
         public decimal Amount { get; set; }
 
