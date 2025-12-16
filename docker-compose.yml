@@ -20,6 +20,15 @@ services:
       - postgres
     environment:
       CUSTOMCONNSTR_PgDb: "Host=postgres;Port=5432;Database=testdb;Username=pguser;Password=F09DC6B3-7124-425E-942E-58861B81099D"
+  frontend:
+    image: ${DOCKER_REGISTRY-}vuetestappclient
+    build:
+      context: .
+      dockerfile: vuetestapp.client/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
 
 volumes:
   postgres_data:
