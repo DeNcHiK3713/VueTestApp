@@ -235,7 +235,8 @@
                 :remote="true"
                 @update:filters="handleFiltersChange"
                 :bordered="false"
-                :single-line="false" />
+                :single-line="false"
+                :scroll-x="768" />
   <RouterLink to="/create" custom v-slot="{ navigate }" class="createButton">
     <n-button role="link" @click="navigate" ghost type="info">
       Создать заявку
